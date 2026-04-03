@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shijra Shaikh — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --card: #1a1a26;
+      --accent: #e8b84b;
+      --accent2: #4be8c8;
+      --accent3: #e84b7a;
+      --text: #f0ede6;
+      --muted: #8a8799;
+      --border: rgba(232,184,75,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6rem 4rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle.c1 {
+      width: 600px; height: 600px;
+      background: var(--accent);
+      top: -100px; right: -150px;
+      animation: drift1 12s ease-in-out infinite alternate;
+    }
+
+    .hero-bg-circle.c2 {
+      width: 400px; height: 400px;
+      background: var(--accent2);
+      bottom: -80px; left: -80px;
+      animation: drift2 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 { to { transform: translate(-60px, 80px) scale(1.1); } }
+    @keyframes drift2 { to { transform: translate(60px, -60px) scale(1.05); } }
+
+    .hero-content {
+      text-align: center;
+      max-width: 860px;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 1s 0.1s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeUp 1s 0.35s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.8rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      font-weight: 500;
+      box-shadow: 0 4px 30px rgba(232,184,75,0.3);
+    }
+
+    .btn-primary:hover { box-shadow: 0 8px 40px rgba(232,184,75,0.5); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(240,237,230,0.2);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6rem 4rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-ring {
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spin 30s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .about-ring::before {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(232,184,75,0.08), rgba(75,232,200,0.08));
+      border: 1px solid rgba(75,232,200,0.2);
+    }
+
+    .about-initials {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      animation: spin-reverse 30s linear infinite;
+      line-height: 1;
+    }
+
+    @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+    .orbit-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .orbit-dot:nth-child(2) { top: -5px; left: 50%; transform: translateX(-50%); }
+    .orbit-dot:nth-child(3) { bottom: -5px; left: 50%; transform: translateX(-50%); background: var(--accent2); }
+    .orbit-dot:nth-child(4) { left: -5px; top: 50%; transform: translateY(-50%); background: var(--accent3); }
+
+    .about-text { }
+
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── INTERESTS ── */
+    #interests { background: var(--bg); }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .int-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .int-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.35s;
+      border-radius: 12px;
+    }
+
+    .int-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .int-card:hover::before { opacity: 1; }
+
+    .int-card.drawing::before  { background: radial-gradient(circle at top left, rgba(232,184,75,0.08), transparent 70%); }
+    .int-card.cricket::before  { background: radial-gradient(circle at top left, rgba(75,232,200,0.08), transparent 70%); }
+    .int-card.football::before { background: radial-gradient(circle at top left, rgba(232,75,122,0.08), transparent 70%); }
+    .int-card.business::before { background: radial-gradient(circle at top left, rgba(150,75,232,0.08), transparent 70%); }
+    .int-card.banking::before  { background: radial-gradient(circle at top left, rgba(75,150,232,0.08), transparent 70%); }
+
+    .int-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .int-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .int-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .int-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    .drawing  .int-tag { background: rgba(232,184,75,0.12); color: var(--accent);  }
+    .cricket  .int-tag { background: rgba(75,232,200,0.12); color: var(--accent2); }
+    .football .int-tag { background: rgba(232,75,122,0.12); color: var(--accent3); }
+    .business .int-tag { background: rgba(150,75,232,0.12); color: #b47bff;        }
+    .banking  .int-tag { background: rgba(75,150,232,0.12); color: #7bb4ff;        }
+
+    .int-card:hover .int-title { color: var(--accent); }
+    .int-card.cricket:hover  .int-title { color: var(--accent2); }
+    .int-card.football:hover .int-title { color: var(--accent3); }
+    .int-card.business:hover .int-title { color: #b47bff; }
+    .int-card.banking:hover  .int-title { color: #7bb4ff; }
+
+    /* ── SKILLS BAR ── */
+    #skills {
+      background: var(--surface);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 5rem;
+      max-width: 780px;
+    }
+
+    .skill-item {}
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .skill-name { font-weight: 500; }
+    .skill-pct  { color: var(--accent); font-weight: 500; }
+
+    .skill-bar {
+      height: 4px;
+      background: rgba(240,237,230,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.2s cubic-bezier(0.23,1,0.32,1);
+    }
+
+    .skill-fill.animated { transform: scaleX(1); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .contact-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(232,184,75,0.07), transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-email {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: block;
+      margin: 1.5rem 0;
+    }
+
+    .contact-email:hover { text-decoration: underline; }
+
+    .contact-socials {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.3rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--accent); }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 100px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { order: -1; }
+      .about-ring { width: 200px; height: 200px; }
+      .about-ring::before { width: 170px; height: 170px; }
+      .about-initials { font-size: 3.2rem; }
+      .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--accent);
+      padding: 0.7rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: #0a0a0f;
+      letter-spacing: 0.15em;
+      flex-shrink: 0;
+    }
+
+    .marquee-sep { color: rgba(10,10,15,0.4); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">SS</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-content">
+      <span class="hero-tag">✦ Personal Portfolio</span>
+      <h1 class="hero-name">
+        Shijra
+        <span>Shaikh</span>
+      </h1>
+      <p class="hero-sub">
+        Creative mind. Sports enthusiast. Finance thinker. <br/>
+        Passionate about art, the pitch, and the market alike.
+      </p>
+      <div class="hero-cta">
+        <a href="#interests" class="btn btn-primary">Explore My World</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Drawing</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Cricket</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Football</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Business</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Banking</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Drawing</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Cricket</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Football</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Business</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Banking</span><span class="marquee-item marquee-sep">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Drawing</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Cricket</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Football</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Business</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Banking</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Drawing</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Cricket</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Football</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Business</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Banking</span><span class="marquee-item marquee-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual">
+      <div class="about-ring">
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="about-initials">SS</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">A mind that never stops exploring.</h2>
+      <p class="section-desc">
+        Hi, I'm <strong style="color:var(--accent)">Shijra Shaikh</strong> — a multi-passionate individual who finds joy in the strokes of a pencil, the thrill of a match, and the pulse of the financial world. I believe that creativity and strategy go hand in hand, whether on the canvas, the field, or the boardroom.
+      </p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-lbl">Core Interests</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-lbl">Curiosity</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1</div>
+          <div class="stat-lbl">Unique Vision</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <div class="reveal">
+      <p class="section-label">What Drives Me</p>
+      <h2 class="section-title">My Passions &amp; Interests</h2>
+      <p class="section-desc">Five worlds that shape who I am — each feeding the other in unexpected ways.</p>
+    </div>
+    <div class="interests-grid">
+
+      <div class="int-card drawing reveal">
+        <span class="int-icon">🎨</span>
+        <div class="int-title">Drawing &amp; Art</div>
+        <p class="int-desc">From quick sketches to detailed illustrations, drawing is my first language. Art teaches me patience, observation, and the beauty of imperfection — lessons that carry into every area of life.</p>
+        <span class="int-tag">Creative</span>
+      </div>
+
+      <div class="int-card cricket reveal">
+        <span class="int-icon">🏏</span>
+        <div class="int-title">Cricket</div>
+        <p class="int-desc">Cricket is more than a sport — it's strategy, patience, and peak performance under pressure. I love studying the game's nuances, from batting techniques to field placements and match analytics.</p>
+        <span class="int-tag">Sport</span>
+      </div>
+
+      <div class="int-card football reveal">
+        <span class="int-icon">⚽</span>
+        <div class="int-title">Football</div>
+        <p class="int-desc">The beautiful game. Football's blend of individual brilliance and collective teamwork fascinates me endlessly. Following clubs, tactics, and transfers keeps my competitive spirit alive every week.</p>
+        <span class="int-tag">Sport</span>
+      </div>
+
+      <div class="int-card business reveal">
+        <span class="int-icon">💼</span>
+        <div class="int-title">Business</div>
+        <p class="int-desc">I'm drawn to the world of entrepreneurship and strategy — how ideas become ventures and ventures become empires. Market trends, startup stories, and business models are my favourite reading.</p>
+        <span class="int-tag">Strategy</span>
+      </div>
+
+      <div class="int-card banking reveal">
+        <span class="int-icon">🏦</span>
+        <div class="int-title">Banking &amp; Finance</div>
+        <p class="int-desc">Understanding how money moves, how banks operate, and how financial systems shape economies excites me deeply. I follow interest rates, investment vehicles, and fintech disruptions with keen interest.</p>
+        <span class="int-tag">Finance</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <p class="section-label">Proficiency</p>
+      <h2 class="section-title">Skills &amp; Expertise</h2>
+      <p class="section-desc">Areas where passion has been polished into ability through consistent effort and learning.</p>
+    </div>
+    <div class="skills-grid reveal" id="skillsGrid">
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Drawing &amp; Illustration</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="0.90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Cricket Knowledge</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="0.88"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Football Analysis</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="0.82"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Business Strategy</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="0.78"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Banking &amp; Finance</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="0.75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Research &amp; Analysis</span><span class="skill-pct">84%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="0.84"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <div class="contact-card reveal">
+      <p style="color:var(--muted); font-size:0.95rem; line-height:1.8;">
+        Whether you want to talk art, debate cricket tactics, discuss the next big business idea, or simply say hello — my inbox is always open.
+      </p>
+      <a href="mailto:shijra@email.com" class="contact-email">shijra@email.com</a>
+      <div class="contact-socials">
+        <a href="#" class="social-btn">📸 Instagram</a>
+        <a href="#" class="social-btn">💼 LinkedIn</a>
+        <a href="#" class="social-btn">🐦 Twitter / X</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="logo">SS</span>
+    <p>© 2026 Shijra Shaikh. Crafted with passion.</p>
+    <p style="color:var(--accent); font-size:0.78rem;">Mumbai, India 🇮🇳</p>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Skill bars animate when in view
+    const skillGrid = document.getElementById('skillsGrid');
+    const skillObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        document.querySelectorAll('.skill-fill').forEach(bar => {
+          const w = bar.dataset.width;
+          bar.style.transform = `scaleX(${w})`;
+          bar.classList.add('animated');
+        });
+        skillObserver.disconnect();
+      }
+    }, { threshold: 0.3 });
+    skillObserver.observe(skillGrid);
+  </script>
+</body>
+</html>
